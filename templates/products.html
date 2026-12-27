@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Products - Grocery Shop Management System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7f6;
+            color: #333;
+        }
+
+        /* ================= HEADER ================= */
+
+        header {
+            background: #047857;
+            color: white;
+            padding: 15px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 32px;
+        }
+
+        .logo h1 {
+            font-size: 21px;
+        }
+
+        .logo p {
+            font-size: 11px;
+            opacity: 0.8;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            padding: 9px 13px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .nav a:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .logout {
+            background: #dc2626 !important;
+        }
+
+        /* ================= MAIN ================= */
+
+        .container {
+            width: 90%;
+            max-width: 1250px;
+            margin: 30px auto;
+        }
+
+        .welcome {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .welcome h2 {
+            color: #047857;
+            margin-bottom: 7px;
+        }
+
+        .welcome p {
+            color: #777;
+        }
+
+        /* ================= SEARCH ================= */
+
+        .search-box {
+            background: white;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .search-box input:focus {
+            border-color: #059669;
+        }
+
+        /* ================= PRODUCTS ================= */
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+            transition: 0.2s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(0,0,0,0.12);
+        }
+
+        .product-icon {
+            height: 120px;
+            background: #ecfdf5;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .category {
+            display: inline-block;
+            background: #dcfce7;
+            color: #166534;
+            padding: 4px 8px;
+            border-radius: 5px;
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+
+        .product-card h3 {
+            font-size: 18px;
+            margin-bottom: 7px;
+        }
+
+        .price {
+            color: #047857;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .unit {
+            color: #777;
+            font-size: 12px;
+        }
+
+        .stock {
+            margin: 12px 0;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .stock-low {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .stock-ok {
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        .add-cart {
+            width: 100%;
+            border: none;
+            background: #059669;
+            color: white;
+            padding: 11px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .add-cart:hover {
+            background: #047857;
+        }
+
+        .add-cart:disabled {
+            background: #aaa;
+            cursor: not-allowed;
+        }
+
+        .quantity {
+            width: 70px;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+
+        /* ================= FLASH MESSAGE ================= */
+
+        .message {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        /* ================= EMPTY ================= */
+
+        .empty {
+            background: white;
+            padding: 50px;
+            text-align: center;
+            border-radius: 12px;
+            color: #777;
+        }
+
+        .empty-icon {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+            background: #064e3b;
+            color: white;
+            font-size: 13px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 700px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .container {
+                width: 94%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            🏪
+        </div>
+
+        <div>
+            <h1>Sangamner Grocery Store</h1>
+            <p>Kirana & Supermarket</p>
+        </div>
+
+    </div>
+
+    <div class="nav">
+
+        <a href="{{ url_for('products') }}">
+            🛍️ Products
+        </a>
+
+        <a href="{{ url_for('cart') }}">
+            🛒 Cart
+        </a>
+
+        <a href="{{ url_for('orders') }}">
+            🧾 My Orders
+        </a>
+
+        {% if session.get('role') == 'admin' %}
+
+        <a href="{{ url_for('admin') }}">
+            ⚙️ Admin
+        </a>
+
+        {% endif %}
+
+        <a href="{{ url_for('logout') }}" class="logout">
+            Logout
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- ================= MAIN ================= -->
+
+<div class="container">
+
+    <div class="welcome">
+
+        <h2>
+            Welcome, {{ session.get('user_name') }} 👋
+        </h2>
+
+        <p>
+            Select your grocery products and add them to your shopping cart.
+        </p>
+
+    </div>
+
+
+    <!-- FLASH MESSAGES -->
+
+    {% with messages = get_flashed_messages() %}
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="message">
+                    ✅ {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    <!-- SEARCH -->
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="🔍 Search grocery products..."
+            onkeyup="searchProducts()"
+        >
+
+    </div>
+
+
+    <!-- PRODUCTS -->
+
+    {% if products %}
+
+    <div class="products-grid" id="productsGrid">
+
+        {% for product in products %}
+
+        <div
+            class="product-card"
+            data-name="{{ product['name']|lower }}"
+            data-category="{{ product['category']|lower }}"
+        >
+
+            <div class="product-icon">
+
+                {% if product['category'] == 'Grains' %}
+                    🌾
+                {% elif product['category'] == 'Pulses' %}
+                    🫘
+                {% elif product['category'] == 'Dairy' %}
+                    🥛
+                {% elif product['category'] == 'Beverages' %}
+                    ☕
+                {% elif product['category'] == 'Snacks' %}
+                    🍪
+                {% elif product['category'] == 'Bakery' %}
+                    🍞
+                {% elif product['category'] == 'Oil' %}
+                    🫗
+                {% elif product['category'] == 'Personal Care' %}
+                    🧴
+                {% elif product['category'] == 'Cleaning' %}
+                    🧹
+                {% elif product['category'] == 'Instant Food' %}
+                    🍜
+                {% elif product['category'] == 'Sauces' %}
+                    🥫
+                {% else %}
+                    🛒
+                {% endif %}
+
+            </div>
+
+
+            <span class="category">
+                {{ product['category'] }}
+            </span>
+
+
+            <h3>
+                {{ product['name'] }}
+            </h3>
+
+
+            <div class="price">
+                ₹{{ "%.2f"|format(product['price']) }}
+            </div>
+
+
+            <div class="unit">
+                Per {{ product['unit'] }}
+            </div>
+
+
+            {% if product['stock'] <= 10 %}
+
+                <div class="stock stock-low">
+                    ⚠️ Only {{ product['stock'] }} left
+                </div>
+
+            {% else %}
+
+                <div class="stock stock-ok">
+                    ✅ {{ product['stock'] }} available
+                </div>
+
+            {% endif %}
+
+
+            {% if product['stock'] > 0 %}
+
+            <form
+                method="POST"
+                action="{{ url_for('add_to_cart', product_id=product['id']) }}"
+            >
+
+                <input
+                    type="number"
+                    name="quantity"
+                    value="1"
+                    min="1"
+                    max="{{ product['stock'] }}"
+                    class="quantity"
+                >
+
+                <button
+                    type="submit"
+                    class="add-cart"
+                >
+                    🛒 Add to Cart
+                </button>
+
+            </form>
+
+            {% else %}
+
+                <button
+                    class="add-cart"
+                    disabled
+                >
+                    Out of Stock
+                </button>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty">
+
+        <div class="empty-icon">
+            📦
+        </div>
+
+        <h2>No Products Available</h2>
+
+        <p>
+            There are currently no products in the store.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <p>
+        © 2026 Sangamner Grocery Store
+    </p>
+
+    <p style="margin-top:5px;">
+        Prop. TEJAS GHORPADE
+    </p>
+
+</footer>
+
+
+<!-- ================= SEARCH SCRIPT ================= -->
+
+<script>
+
+function searchProducts() {
+
+    const search =
+        document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase();
+
+    const cards =
+        document.querySelectorAll(".product-card");
+
+    cards.forEach(function(card) {
+
+        const name =
+            card.dataset.name;
+
+        const category =
+            card.dataset.category;
+
+        if (
+            name.includes(search) ||
+            category.includes(search)
+        ) {
+
+            card.style.display = "block";
+
+        } else {
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

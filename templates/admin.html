@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard - Grocery Shop</title>
+
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+    body       
+
+        nav {
+            background: #198754;
+            color: white;
+            padding: 16px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h2 {
+            font-size: 24px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            color: #198754;
+            margin-bottom: 7px;
+        }
+
+        .heading p {
+            color: #666;
+        }
+
+        /* STATISTICS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .stat-card .icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .stat-card h3 {
+            color: #777;
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .stat-card .number {
+            font-size: 27px;
+            font-weight: bold;
+            color: #198754;
+        }
+
+        /* MAIN GRID */
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .card h2 {
+            color: #198754;
+            margin-bottom: 20px;
+        }
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #198754;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            background: #198754;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #146c43;
+        }
+
+        /* TABLE */
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table th {
+            background: #198754;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+            padding: 7px 12px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .delete-btn:hover {
+            background: #bb2d3b;
+        }
+
+        .stock-low {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .stock-ok {
+            color: #198754;
+            font-weight: bold;
+        }
+
+        /* LOW STOCK */
+
+        .low-stock-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px;
+            background: #fff3cd;
+            margin-bottom: 10px;
+            border-radius: 7px;
+        }
+
+        .low-stock-item strong {
+            color: #856404;
+        }
+
+        .low-stock-item span {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .no-data {
+            color: #777;
+            padding: 10px 0;
+        }
+
+        .flash {
+            padding: 12px 15px;
+            background: #d1e7dd;
+            color: #0f5132;
+            border-radius: 7px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 900px) {
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            nav {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav a {
+                margin-left: 8px;
+                font-size: 13px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+body {
+    background-image: url("/static/grocery-bg.jpg") !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
+        
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <h2>🛒 Grocery Shop Admin</h2>
+
+    <div>
+        <a href="{{ url_for('products') }}">Products</a>
+        <a href="{{ url_for('orders') }}">Orders</a>
+        <a href="{{ url_for('admin') }}">Dashboard</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+
+</nav>
+
+
+<div class="container">
+
+    <!-- HEADING -->
+
+    <div class="heading">
+
+        <h1>📊 Admin Dashboard</h1>
+
+        <p>
+            Manage your grocery shop products, stock and orders.
+        </p>
+
+    </div>
+
+
+    <!-- FLASH MESSAGES -->
+
+    {% with messages = get_flashed_messages() %}
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="flash">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    <!-- STATISTICS -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+
+            <div class="icon">📦</div>
+
+            <h3>Total Products</h3>
+
+            <div class="number">
+                {{ total_products }}
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="icon">🛍️</div>
+
+            <h3>Total Orders</h3>
+
+            <div class="number">
+                {{ total_orders }}
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="icon">💰</div>
+
+            <h3>Total Sales</h3>
+
+            <div class="number">
+                ₹{{ "%.2f"|format(total_sales) }}
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="icon">👥</div>
+
+            <h3>Total Customers</h3>
+
+            <div class="number">
+                {{ total_customers }}
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main-grid">
+
+
+        <!-- ADD PRODUCT -->
+
+        <div>
+           <div class="card">
+    <h2>➕ Add Product</h2>
+
+    <form method="POST"
+          action="{{ url_for('add_product') }}">
+
+        <div class="form-group">
+            <label>Product Name</label>
+            <input type="text"
+                   name="name"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Category</label>
+            <select name="category" required>
+                <option value="">Select Category</option>
+                <option value="Fruits">Fruits</option>
+                <option value="Vegetables">Vegetables</option>
+                <option value="Dairy">Dairy</option>
+                <option value="Bakery">Bakery</option>
+                <option value="Snacks">Snacks</option>
+                <option value="Grocery">Grocery</option>
+                <option value="Beverages">Beverages</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Price (₹)</label>
+            <input type="number"
+                   name="price"
+                   min="0"
+                   step="0.01"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Stock Quantity</label>
+            <input type="number"
+                   name="stock"
+                   min="0"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Unit</label>
+            <select name="unit" required>
+                <option value="pcs">Pieces (pcs)</option>
+                <option value="kg">Kilogram (kg)</option>
+                <option value="g">Gram (g)</option>
+                <option value="litre">Litre</option>
+                <option value="pack">Pack</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Expiry Date</label>
+            <input type="date" name="expiry_date">
+        </div>
+
+        <button type="submit" class="btn">
+            ➕ Add Product
+        </button>
+
+    </form>
+</div>
+
+
+            <!-- LOW STOCK -->
+
+            <div class="card">
+
+                <h2>⚠️ Low Stock</h2>
+
+                {% if low_stock %}
+
+                    {% for product in low_stock %}
+
+                        <div class="low-stock-item">
+
+                            <strong>
+                                {{ product['name'] }}
+                            </strong>
+
+                            <span>
+                                {{ product['stock'] }} left
+                            </span>
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p class="no-data">
+                        ✅ No low-stock products.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT LIST -->
+
+        <div class="card">
+
+            <h2>📦 Product Inventory</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Expiry</th>
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for product in products %}
+
+                        <tr>
+
+                            <td>
+                                {{ product['id'] }}
+                            </td>
+
+                            <td>
+                                <strong>
+                                    {{ product['name'] }}
+                                </strong>
+                            </td>
+
+                            <td>
+                                {{ product['category'] }}
+                            </td>
+
+                            <td>
+                                ₹{{ "%.2f"|format(product['price']) }}
+                            </td>
+
+                            <td>
+
+                                {% if product['stock'] <= 5 %}
+
+                                    <span class="stock-low">
+                                        {{ product['stock'] }}
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="stock-ok">
+                                        {{ product['stock'] }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+                                {{ product['expiry_date'] or 'N/A' }}
+                            </td>
+
+                            <td>
+
+                                <a
+                                    href="{{ url_for(
+                                        'delete_product',
+                                        product_id=product['id']
+                                    ) }}"
+                                    class="delete-btn"
+                                    onclick="return confirm(
+                                        'Are you sure you want to delete this product?'
+                                    );"
+                                >
+                                    🗑️ Delete
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+
+                            <td colspan="7"
+                                style="text-align:center;">
+
+                                No products found.
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

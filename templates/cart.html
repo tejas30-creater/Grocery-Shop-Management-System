@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping Cart - Sangamner Grocery Store</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f7f5;
+    color: #263238;
+}
+
+.navbar {
+    background: #087b5b;
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    font-size: 32px;
+}
+
+.brand h1 {
+    font-size: 23px;
+}
+
+.brand p {
+    font-size: 13px;
+    margin-top: 3px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.logout {
+    background: #e5232e;
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+.container {
+    max-width: 1380px;
+    margin: 35px auto 55px;
+    padding: 0 22px;
+}
+
+.page-title {
+    color: #087b5b;
+    font-size: 30px;
+    margin-bottom: 24px;
+}
+
+.flash {
+    background: #dcfce7;
+    color: #166534;
+    padding: 14px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.panel {
+    background: white;
+    padding: 24px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    min-width: 0;
+}
+
+.cart-item {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.item-name {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.muted {
+    color: #667085;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.quantity-form {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5dbd8;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+input[type="number"] {
+    width: 70px;
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-update {
+    background: #2864e8;
+    color: white;
+}
+
+.btn-remove {
+    background: #e5232e;
+    color: white;
+}
+
+.price {
+    color: #087b5b;
+    font-size: 19px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.summary-title {
+    color: #087b5b;
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #e8ece9;
+}
+
+.summary-total {
+    color: #087b5b;
+    font-size: 23px;
+    font-weight: bold;
+    padding: 20px 0;
+    border: none;
+}
+
+.section-title {
+    color: #087b5b;
+    font-size: 20px;
+    margin: 24px 0 14px;
+}
+
+.field {
+    margin-bottom: 14px;
+}
+
+.field label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.payment-box {
+    border: 1px solid #dfe8e3;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 14px 0;
+    background: #fbfdfc;
+}
+
+.payment-box h4 {
+    color: #087b5b;
+    font-size: 18px;
+    margin-bottom: 13px;
+}
+
+.qr-placeholder {
+    border: 2px dashed #aabbb2;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    background: white;
+}
+
+.qr-icon {
+    font-size: 65px;
+    margin-bottom: 8px;
+}
+
+.help {
+    color: #667085;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 8px;
+}
+
+.place-order {
+    width: 100%;
+    background: #07966b;
+    color: white;
+    padding: 15px;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+.place-order:hover {
+    background: #087b5b;
+}
+
+.continue {
+    display: block;
+    text-align: center;
+    border: 1px solid #07966b;
+    color: #07966b;
+    padding: 13px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-top: 13px;
+}
+
+.empty {
+    text-align: center;
+    padding: 45px 12px;
+}
+
+.empty h3 {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.empty a {
+    display: inline-block;
+    margin-top: 18px;
+    background: #07966b;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+footer {
+    background: #075640;
+    color: #d9eee7;
+    text-align: center;
+    padding: 24px 12px;
+    line-height: 1.6;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 950px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 0 12px;
+    }
+
+    .navbar {
+        padding: 16px;
+    }
+
+    .brand h1 {
+        font-size: 19px;
+    }
+
+    .cart-item {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 17px;
+    }
+
+    .page-title {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="brand">
+        <span class="brand-icon">🏪</span>
+        <div>
+            <h1>Sangamner Grocery Store</h1>
+            <p>Kirana &amp; Supermarket</p>
+        </div>
+    </div>
+
+    <nav class="nav-links">
+        <a href="{{ url_for('products') }}">🛍️ Products</a>
+        <a href="{{ url_for('cart') }}">🛒 Cart</a>
+        <a href="{{ url_for('orders') }}">🧾 Orders</a>
+        <a class="logout" href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <h2 class="page-title">🛒 Shopping Cart</h2>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="flash">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% if cart_items %}
+
+    <div class="layout">
+
+        <!-- CART PRODUCTS -->
+        <section class="panel">
+
+            {% for item in cart_items %}
+
+            <div class="cart-item">
+
+                <div>
+                    <div class="item-name">{{ item['name'] }}</div>
+
+                    <div class="muted">
+                        ₹{{ "%.2f"|format(item['price']) }} / {{ item['unit'] }}
+                    </div>
+
+                    <div class="muted">
+                        Available stock: {{ item['stock'] }}
+                    </div>
+                </div>
+
+                <div class="quantity-form">
+
+                    <form action="{{ url_for('update_cart', cart_id=item['id']) }}"
+                          method="POST"
+                          class="quantity-form">
+
+                        <input type="number"
+                               name="quantity"
+                               min="1"
+                               max="{{ item['stock'] }}"
+                               value="{{ item['quantity'] }}"
+                               required>
+
+                        <button class="btn-update" type="submit">
+                            Update
+                        </button>
+                    </form>
+
+                    <form action="{{ url_for('remove_from_cart', cart_id=item['id']) }}"
+                          method="POST">
+
+                        <button class="btn-remove" type="submit">
+                            Remove
+                        </button>
+                    </form>
+
+                </div>
+
+                <div class="price">
+                    ₹{{ "%.2f"|format(item['subtotal']) }}
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </section>
+
+        <!-- ORDER SUMMARY AND CHECKOUT -->
+        <aside class="panel">
+
+            <h3 class="summary-title">Order Summary</h3>
+
+            <div class="summary-row">
+                <span>Items</span>
+                <span>{{ cart_items|length }}</span>
+            </div>
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span>₹{{ "%.2f"|format(total) }}</span>
+            </div>
+
+            <div class="summary-row">
+                <span>Delivery</span>
+                <span>FREE</span>
+            </div>
+
+            <div class="summary-row summary-total">
+                <span>Total</span>
+                <span>₹{{ "%.2f"|format(total) }}</span>
+            </div>
+
+            <!-- DELIVERY FORM -->
+            <form id="checkoutForm"
+                  action="{{ url_for('checkout') }}"
+                  method="POST">
+
+                <h3 class="section-title">📍 Delivery Details</h3>
+
+                <div class="field">
+                    <label for="full_name">Full Name</label>
+                    <input type="text"
+                           id="full_name"
+                           name="full_name"
+                           value="{{ session.get('user_name', '') }}"
+                           placeholder="Enter your full name"
+                           autocomplete="name"
+                           required>
+                </div>
+
+                <div class="field">
+                    <label for="phone">Mobile Number</label>
+                    <input type="tel"
+                           id="phone"
+                           name="phone"
+                           placeholder="10-digit mobile number"
+                           pattern="[0-9]{10}"
+                           minlength="10"
+                           maxlength="10"
+                           inputmode="numeric"
+                           autocomplete="tel"
+                           required>
+                </div>
+
+                <div class="field">
+                    <label for="address">Full Delivery Address</label>
+                    <textarea id="address"
+                              name="address"
+                              rows="3"
+                              placeholder="House number, street, area, landmark"
+                              autocomplete="street-address"
+                              required></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="city">City</label>
+                    <input type="text"
+                           id="city"
+                           name="city"
+                           placeholder="Enter your city"
+                           autocomplete="address-level2"
+                           required>
+                </div>
+
+                <div class="field">
+                    <label for="pincode">PIN Code</label>
+                    <input type="text"
+                           id="pincode"
+                           name="pincode"
+                           placeholder="6-digit PIN code"
+                           pattern="[0-9]{6}"
+                           minlength="6"
+                           maxlength="6"
+                           inputmode="numeric"
+                           autocomplete="postal-code"
+                           required>
+                </div>
+
+                <!-- PAYMENT METHOD -->
+                <h3 class="section-title">💳 Payment Method</h3>
+
+                <div class="field">
+                    <label for="payment_method">Select Payment Method</label>
+
+                    <select id="payment_method"
+                            name="payment_method"
+                            required>
+
+                        <option value="">-- Select Payment Method --</option>
+                        <option value="Cash">Cash on Delivery</option>
+                        <option value="UPI">UPI Payment</option>
+                        <option value="Debit Card">Debit Card</option>
+                        <option value="Credit Card">Credit Card</option>
+
+                    </select>
+                </div>
+
+                <!-- UPI SECTION -->
+                <div id="upiSection" class="payment-box hidden">
+
+                    <h4>📱 UPI Payment</h4>
+
+                    <div class="field">
+                        <label for="upi_id">UPI ID</label>
+                        <input type="text"
+                               id="upi_id"
+                               name="upi_id"
+                               placeholder="example@upi"
+                               autocomplete="off">
+                    </div>
+
+                    <div class="qr-placeholder">
+                        <div class="qr-icon">▦</div>
+
+                        <strong>UPI QR Code / Scanner</strong>
+
+                        <p class="help">
+                            A working QR code must be generated by your
+                            payment gateway or linked merchant UPI account.
+                        </p>
+                    </div>
+
+                    <p class="help">
+                        This is a demo section. It does not scan a QR code
+                        or verify whether payment was completed.
+                    </p>
+
+                </div>
+
+                <!-- DEBIT / CREDIT CARD SECTION -->
+                <div id="cardSection" class="payment-box hidden">
+
+                    <h4 id="cardHeading">Card Details</h4>
+
+                    <div class="field">
+                        <label for="cardholder">Cardholder Name</label>
+                        <input type="text"
+                               id="cardholder"
+                               placeholder="Name on card"
+                               autocomplete="off"
+                               disabled>
+                    </div>
+
+                    <div class="field">
+                        <label for="card_number">Card Number</label>
+                        <input type="text"
+                               id="card_number"
+                               inputmode="numeric"
+                               placeholder="Card number"
+                               maxlength="23"
+                               autocomplete="off"
+                               disabled>
+                    </div>
+
+                    <div class="field">
+                        <label for="expiry">Expiry Date</label>
+                        <input type="text"
+                               id="expiry"
+                               placeholder="MM/YY"
+                               maxlength="5"
+                               autocomplete="off"
+                               disabled>
+                    </div>
+
+                    <div class="field">
+                        <label for="cvv">CVV</label>
+                        <input type="password"
+                               id="cvv"
+                               inputmode="numeric"
+                               placeholder="CVV"
+                               maxlength="4"
+                               autocomplete="off"
+                               disabled>
+                    </div>
+
+                    <p class="help">
+                        Demo only: these card fields are not sent to Flask.
+                        Do not enter real card information here. For real
+                        card payments, use a secure payment gateway checkout.
+                    </p>
+
+                </div>
+
+                <button class="place-order" type="submit">
+                    ✅ Proceed to Payment / Place Order
+                </button>
+
+            </form>
+
+            <a class="continue" href="{{ url_for('products') }}">
+                ← Continue Shopping
+            </a>
+
+        </aside>
+
+    </div>
+
+    {% else %}
+
+    <section class="panel empty">
+        <h3>Your cart is empty 🛒</h3>
+
+        <p class="muted">
+            Add some grocery products before checking out.
+        </p>
+
+        <a href="{{ url_for('products') }}">Browse Products</a>
+    </section>
+
+    {% endif %}
+
+</main>
+
+<footer>
+    © 2026 Sangamner Grocery Store<br>
+    Prop.TEJAS GHORPADE
+</footer>
+
+<script>
+const paymentSelect = document.getElementById("payment_method");
+
+if (paymentSelect) {
+
+    const upiSection = document.getElementById("upiSection");
+    const cardSection = document.getElementById("cardSection");
+    const cardHeading = document.getElementById("cardHeading");
+
+    const cardFields = [
+        "cardholder",
+        "card_number",
+        "expiry",
+        "cvv"
+    ];
+
+    function updatePaymentFields() {
+
+        const method = paymentSelect.value;
+
+        // Show UPI fields only when UPI is selected
+        upiSection.classList.toggle(
+            "hidden",
+            method !== "UPI"
+        );
+
+        // Show card fields for Debit Card or Credit Card
+        const isCard = (
+            method === "Debit Card" ||
+            method === "Credit Card"
+        );
+
+        cardSection.classList.toggle("hidden", !isCard);
+
+        if (method === "Debit Card") {
+            cardHeading.textContent = "💳 Debit Card Details";
+        } else {
+            cardHeading.textContent = "💳 Credit Card Details";
+        }
+
+        // Card fields are only a UI demo, not submitted to the server.
+        cardFields.forEach(function(id) {
+            const field = document.getElementById(id);
+            field.disabled = !isCard;
+            field.value = "";
+        });
+    }
+
+    paymentSelect.addEventListener(
+        "change",
+        updatePaymentFields
+    );
+
+    updatePaymentFields();
+
+    // Format expiry as MM/YY
+    const expiry = document.getElementById("expiry");
+
+    expiry.addEventListener("input", function() {
+        let value = expiry.value.replace(/[^0-9]/g, "").slice(0, 4);
+
+        if (value.length > 2) {
+            value = value.slice(0, 2) + "/" + value.slice(2);
+        }
+
+        expiry.value = value;
+    });
+
+    // Format card number with spaces
+    const cardNumber = document.getElementById("card_number");
+
+    cardNumber.addEventListener("input", function() {
+        let value = cardNumber.value
+            .replace(/[^0-9]/g, "")
+            .slice(0, 19);
+
+        cardNumber.value = value
+            .replace(/(.{4})/g, "$1 ")
+            .trim();
+    });
+}
+</script>
+
+</body>
+</html>
